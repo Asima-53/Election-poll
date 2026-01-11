@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Election Poll System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-vote-yea"></i>
+                <h1>Secure Election Poll</h1>
+            </div>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="nav-link" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="login"><i class="fas fa-sign-in-alt"></i> Voter Login</a></li>
+                    <li><a href="#" class="nav-link" data-page="voting"><i class="fas fa-check-circle"></i> Voting</a></li>
+                    <li id="admin-nav-item" style="display: none;"><a href="#" class="nav-link" data-page="admin-login"><i class="fas fa-lock"></i> Admin Login</a></li>
+                    <li id="results-nav-item" style="display: none;"><a href="#" class="nav-link" data-page="results"><i class="fas fa-chart-bar"></i> Results</a></li>
+                    <li id="logout-nav-item" style="display: none;"><a href="#" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-status">
+                <i class="fas fa-user-circle"></i>
+                <span id="current-user-display">Guest</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app-container">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="page-header">
+                <h2><i class="fas fa-landmark"></i> Welcome to Secure Election Poll</h2>
+                <p class="page-subtitle">A secure online voting platform for college elections</p>
+            </div>
+            
+            <div class="welcome-section">
+                <div class="welcome-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="welcome-content">
+                    <h3>Cast Your Vote Securely</h3>
+                    <p>This platform allows you to participate in college elections from anywhere. Your vote is secured with multiple protection layers.</p>
+                    
+                    <div class="welcome-buttons">
+                        <button class="btn-primary" onclick="showPage('login')">
+                            <i class="fas fa-user-check"></i> Voter Login
+                        </button>
+                        <button class="btn-secondary" onclick="showPage('admin-login')">
+                            <i class="fas fa-lock"></i> Admin Login
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 id="total-votes-count">0</h3>
+                    <p>Total Votes</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3 id="candidates-count">4</h3>
+                    <p>Candidates</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 id="voting-status">Open</h3>
+                    <p>Voting Status</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 id="security-level">High</h3>
+                    <p>Security Level</p>
+                </div>
+            </div>
+            
+            <div class="roles-section">
+                <div class="role-card voter-role">
+                    <div class="role-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="role-content">
+                        <h3>Voter</h3>
+                        <p>As a voter, you can:</p>
+                        <ul>
+                            <li>Login with your voter credentials</li>
+                            <li>View all candidates</li>
+                            <li>Cast your vote securely</li>
+                            <li>Receive vote confirmation</li>
+                        </ul>
+                        <button class="btn-primary" onclick="showPage('login')">
+                            <i class="fas fa-sign-in-alt"></i> Voter Login
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="role-card admin-role">
+                    <div class="role-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="role-content">
+                        <h3>Admin</h3>
+                        <p>As an admin, you can:</p>
+                        <ul>
+                            <li>View live election results</li>
+                            <li>Reset voting data</li>
+                            <li>Export results</li>
+                            <li>Monitor voting statistics</li>
+                        </ul>
+                        <button class="btn-secondary" onclick="showPage('admin-login')">
+                            <i class="fas fa-lock"></i> Admin Login
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="security-notice">
+                <div class="security-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Security Features</h3>
+                </div>
+                <p>This platform implements logical security measures including role-based access, one-vote-per-user policy, and protection against screenshot-based fraud.</p>
+                <div class="security-features">
+                    <span><i class="fas fa-check-circle"></i> Role-Based Access</span>
+                    <span><i class="fas fa-check-circle"></i> Single Vote Per User</span>
+                    <span><i class="fas fa-check-circle"></i> Admin-Only Results</span>
+                    <span><i class="fas fa-check-circle"></i> Anti-Screenshot Measures</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Voter Login Page -->
+        <section id="login" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-sign-in-alt"></i> Voter Authentication</h2>
+                <p class="page-subtitle">Please login with your voter credentials</p>
+            </div>
+            
+            <div class="login-container">
+                <div class="login-form">
+                    <h3><i class="fas fa-user-check"></i> Voter Login</h3>
+                    
+                    <div class="form-group">
+                        <label for="voter-id"><i class="fas fa-id-card"></i> Voter ID</label>
+                        <input type="text" id="voter-id" placeholder="Enter your voter ID (e.g., V2023001)" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="voter-password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="voter-password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="voter-name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="voter-name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <button id="login-btn" class="btn-primary" onclick="loginVoter()">
+                        <i class="fas fa-sign-in-alt"></i> Login as Voter
+                    </button>
+                    
+                    <div id="login-message" class="message"></div>
+                    
+                    <div class="form-footer">
+                        <p>Don't have credentials? Use demo accounts below.</p>
+                        <button class="btn-text" onclick="showPage('home')">
+                            <i class="fas fa-arrow-left"></i> Back to Home
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="demo-credentials">
+                    <h3><i class="fas fa-info-circle"></i> Demo Voter Credentials</h3>
+                    <div class="credentials-list">
+                        <div class="credential">
+                            <strong>Voter ID:</strong> V2023001
+                            <br><strong>Password:</strong> vote123
+                            <br><strong>Name:</strong> John Smith
+                        </div>
+                        <div class="credential">
+                            <strong>Voter ID:</strong> V2023002
+                            <br><strong>Password:</strong> vote123
+                            <br><strong>Name:</strong> Sarah Johnson
+                        </div>
+                        <div class="credential">
+                            <strong>Voter ID:</strong> V2023003
+                            <br><strong>Password:</strong> vote123
+                            <br><strong>Name:</strong> Michael Chen
+                        </div>
+                        <div class="credential">
+                            <strong>Voter ID:</strong> V2023004
+                            <br><strong>Password:</strong> vote123
+                            <br><strong>Name:</strong> Emma Williams
+                        </div>
+                    </div>
+                    <p class="note">Note: Voters can only cast votes. Results are visible only to admins.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Login Page -->
+        <section id="admin-login" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-user-shield"></i> Admin Authentication</h2>
+                <p class="page-subtitle">Administrator login for election results and management</p>
+            </div>
+            
+            <div class="login-container">
+                <div class="admin-login-form">
+                    <div class="admin-login-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    
+                    <h3>Admin Portal</h3>
+                    <p class="admin-description">This portal is restricted to authorized election administrators only.</p>
+                    
+                    <div class="form-group">
+                        <label for="admin-username"><i class="fas fa-user"></i> Username</label>
+                        <input type="text" id="admin-username" placeholder="Enter admin username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="admin-password"><i class="fas fa-key"></i> Password</label>
+                        <input type="password" id="admin-password" placeholder="Enter admin password" required>
+                    </div>
+                    
+                    <button id="admin-login-btn" class="btn-primary" onclick="loginAdmin()">
+                        <i class="fas fa-sign-in-alt"></i> Login as Admin
+                    </button>
+                    
+                    <div id="admin-login-message" class="message"></div>
+                    
+                    <div class="admin-credentials-info">
+                        <p><strong>Demo Admin Credentials:</strong></p>
+                        <p>Username: admin</p>
+                        <p>Password: admin123</p>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <button class="btn-text" onclick="showPage('home')">
+                            <i class="fas fa-arrow-left"></i> Back to Home
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="admin-features">
+                    <h3><i class="fas fa-tasks"></i> Admin Features</h3>
+                    <div class="feature-list">
+                        <div class="feature">
+                            <i class="fas fa-chart-bar"></i>
+                            <div>
+                                <h4>Live Results</h4>
+                                <p>View real-time election results with charts</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-download"></i>
+                            <div>
+                                <h4>Data Export</h4>
+                                <p>Export voting data for analysis</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-cogs"></i>
+                            <div>
+                                <h4>System Control</h4>
+                                <p>Manage election settings and reset data</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-eye"></i>
+                            <div>
+                                <h4>Voter Monitoring</h4>
+                                <p>Monitor voting activity and statistics</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Voting Page -->
+        <section id="voting" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-check-circle"></i> Cast Your Vote</h2>
+                <p class="page-subtitle" id="voting-subtitle">Select your preferred candidate</p>
+            </div>
+            
+            <div id="voting-content">
+                <div class="voting-info">
+                    <div class="info-card">
+                        <i class="fas fa-user"></i>
+                        <div>
+                            <h4>Voter:</h4>
+                            <p id="current-voter-name">Not logged in</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <i class="fas fa-vote-yea"></i>
+                        <div>
+                            <h4>Voting Status:</h4>
+                            <p id="current-voting-status">Please login first</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Time Remaining:</h4>
+                            <p id="voting-time-remaining">Election ends in 2 days</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="voting-instructions">
+                    <div class="instruction-alert">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <h4>Important Instructions</h4>
+                            <p>• You can vote for only one candidate</p>
+                            <p>• Once voted, you cannot change your vote</p>
+                            <p>• Results are visible only to election admins</p>
+                            <p>• Your vote is anonymous and secure</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="candidates-section">
+                    <h3><i class="fas fa-users"></i> Candidates</h3>
+                    <div class="candidates-grid" id="candidates-container">
+                        <!-- Candidates will be loaded by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <div id="already-voted-section" class="already-voted" style="display: none;">
+                <div class="already-voted-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>You Have Already Voted</h3>
+                <p>Your vote has been recorded in the system. Thank you for participating in the election.</p>
+                <p>Results will be announced after the election ends by the admin.</p>
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="logoutUser()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                    <button class="btn-secondary" onclick="showPage('home')">
+                        <i class="fas fa-home"></i> Return to Home
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vote Confirmation Page -->
+        <section id="confirmation" class="page">
+            <div class="confirmation-container">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                
+                <div class="confirmation-content">
+                    <h2>Vote Successfully Cast!</h2>
+                    <p class="confirmation-message">Your vote has been securely recorded in the election system.</p>
+                    
+                    <div class="vote-details">
+                        <h3><i class="fas fa-info-circle"></i> Vote Details</h3>
+                        <div class="detail-item">
+                            <span class="detail-label">Voter ID:</span>
+                            <span class="detail-value" id="confirmation-voter-id"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Voter Name:</span>
+                            <span class="detail-value" id="confirmation-voter-name"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Selected Candidate:</span>
+                            <span class="detail-value" id="confirmation-candidate-name"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Time of Voting:</span>
+                            <span class="detail-value" id="confirmation-time"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Vote Reference:</span>
+                            <span class="detail-value" id="confirmation-reference"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="confirmation-notice">
+                        <div class="notice-header">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h4>Important Notes</h4>
+                        </div>
+                        <div class="notice-content">
+                            <p><i class="fas fa-check"></i> Your vote is now final and cannot be changed</p>
+                            <p><i class="fas fa-eye-slash"></i> Results are only visible to election administrators</p>
+                            <p><i class="fas fa-shield-alt"></i> Security measures have been activated</p>
+                            <p><i class="fas fa-sign-out-alt"></i> Please logout when done for security</p>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="logoutUser()">
+                            <i class="fas fa-sign-out-alt"></i> Logout Securely
+                        </button>
+                        <button class="btn-secondary" onclick="showPage('home')">
+                            <i class="fas fa-home"></i> Return to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Page (Admin Only) -->
+        <section id="results" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-chart-bar"></i> Election Results Dashboard</h2>
+                <p class="page-subtitle">Admin-only access to live election results</p>
+            </div>
+            
+            <div class="admin-control-bar">
+                <div class="admin-info">
+                    <i class="fas fa-user-shield"></i>
+                    <div>
+                        <h4>Logged in as: <span id="admin-name-display">Administrator</span></h4>
+                        <p>Last updated: <span id="last-updated-time">Just now</span></p>
+                    </div>
+                </div>
+                <div class="admin-actions">
+                    <button class="btn-refresh" onclick="refreshResults()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button class="btn-logout" onclick="logoutUser()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+            
+            <div class="results-summary">
+                <div class="summary-card">
+                    <h3>Total Votes</h3>
+                    <div class="summary-value" id="results-total-votes">0</div>
+                    <div class="summary-change" id="total-votes-change">+0 today</div>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>Voting Percentage</h3>
+                    <div class="summary-value" id="results-voting-percentage">0%</div>
+                    <div class="summary-change">of 1000 voters</div>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>Leading Candidate</h3>
+                    <div class="summary-value" id="results-leading-candidate">None</div>
+                    <div class="summary-change" id="leading-votes">0 votes</div>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>Active Voters Today</h3>
+                    <div class="summary-value" id="results-active-today">0</div>
+                    <div class="summary-change" id="voters-today-change">+0 today</div>
+                </div>
+            </div>
+            
+            <div class="results-container">
+                <div class="results-header">
+                    <h3><i class="fas fa-poll"></i> Detailed Results</h3>
+                    <div class="results-actions">
+                        <button class="btn-export" onclick="exportResults()">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                        <button class="btn-reset" onclick="showResetConfirmation()">
+                            <i class="fas fa-undo"></i> Reset Election
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="results-chart">
+                    <!-- Results chart will be generated by JavaScript -->
+                </div>
+                
+                <div class="results-table">
+                    <h4>Voting Statistics</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Candidate</th>
+                                <th>Party</th>
+                                <th>Votes</th>
+                                <th>Percentage</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-table-body">
+                            <!-- Table rows will be generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="voter-activity">
+                <h3><i class="fas fa-history"></i> Recent Voting Activity</h3>
+                <div class="activity-list" id="recent-activity">
+                    <!-- Recent activity will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Reset Confirmation Modal -->
+            <div id="reset-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Confirm Election Reset</h3>
+                        <button class="modal-close" onclick="closeModal()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="warning-message">
+                            <i class="fas fa-radiation"></i>
+                            <div>
+                                <h4>Warning: This action cannot be undone!</h4>
+                                <p>Resetting the election will:</p>
+                                <ul>
+                                    <li>Delete all votes and voting records</li>
+                                    <li>Reset all candidate vote counts to zero</li>
+                                    <li>Allow all voters to vote again</li>
+                                    <li>Clear all voting history</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-verification">
+                            <label for="admin-password-confirm"><i class="fas fa-key"></i> Admin Password</label>
+                            <input type="password" id="admin-password-confirm" placeholder="Enter admin password to confirm">
+                            <p class="hint">Enter "admin123" for demo purposes</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+                        <button class="btn-danger" onclick="resetAllVotes()">Reset Election Data</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-vote-yea"></i> Secure Election Poll</h3>
+                <p>A secure online voting platform for educational institutions</p>
+                <p class="role-info" id="footer-role">Current Role: Guest</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Role-Based Access</h3>
+                <ul>
+                    <li><strong>Voters:</strong> Can only cast votes</li>
+                    <li><strong>Admins:</strong> Can view results & manage</li>
+                    <li><strong>Guests:</strong> Can view basic information</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Project Info</h3>
+                <p>College Mini Project</p>
+                <p>HTML, CSS, JavaScript Only</p>
+                <p>Role-Based Access Control</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Secure Election Poll System | Educational Project | Role-Based Access Implemented</p>
+        </div>
+    </footer>
+
+    <!-- External JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
